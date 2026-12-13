@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шпора к КР: линал и матан</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, sticky tab bar per subject, each task = block with "how" + example + spoiler training */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --fg:#1d2230; --muted:#5d6577; --line:#d9dde6;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --ok:#1d7a46; --ok-soft:#e5f4ea;
+  --display:"PT Serif",Georgia,serif; --body:"PT Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --paper:#1a1e27; --fg:#e4e7ee; --muted:#9aa2b4; --line:#2e3442;
+  --accent:#7fb0ff; --accent-soft:#1d2a42; --ok:#6fd49a; --ok-soft:#173226; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --paper:#1a1e27; --fg:#e4e7ee; --muted:#9aa2b4; --line:#2e3442;
+  --accent:#7fb0ff; --accent-soft:#1d2a42; --ok:#6fd49a; --ok-soft:#173226; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:820px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 2rem/1.15 var(--display);margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{font:700 .95rem var(--body);border:1px solid var(--line);background:var(--paper);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font:700 1.5rem/1.2 var(--display);margin:8px 0 4px}
+.meta{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.task{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;display:grid;gap:10px;min-width:0}
+.task h3{margin:0;font:700 1.08rem/1.3 var(--body);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pts{font:600 .75rem var(--mono);color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;letter-spacing:.03em}
+.task p,.task ol,.task ul{margin:0}
+.task ol,.task ul{padding-left:1.3em;display:grid;gap:3px}
+.f{font:.9rem/1.6 var(--mono);background:var(--accent-soft);padding:8px 12px;border-radius:6px;overflow-x:auto;white-space:pre}
+.lbl{font:700 .72rem var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--ok)}
+details .ans{margin-top:8px;background:var(--ok-soft);padding:10px 12px;border-radius:6px;font:.9rem/1.6 var(--mono);white-space:pre-wrap;overflow-x:auto}
+.tip{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){nav button{transition:background .15s}}
+</style>
+</head><body>
+
+<div class="wrap">
+<h1>Шпора к контрольным</h1>
+<p class="lede">Линал КР1 и КР2, матан КР2. По каждой задаче из образца: как решать, формулы, пример и тренировка с ответом под спойлером. Сначала реши сам, потом открывай.</p>
+
+<nav role="tablist">
+  <button role="tab" id="t-l1" aria-selected="true" data-p="l1">Линал КР1</button>
+  <button role="tab" id="t-l2" aria-selected="false" data-p="l2">Линал КР2</button>
+  <button role="tab" id="t-m2" aria-selected="false" data-p="m2">Матан КР2</button>
+</nav>
+
+<!-- ================= LINAL KR1 ================= -->
+<section id="l1">
+<h2>Линал, КР1: матрицы и системы</h2>
+<p class="meta">Максимум 15 баллов: задача 1 даёт 2 балла, задачи 2–5 по 3, задача 6 один. Одна арифметическая ошибка стоит 1 балл, поэтому делай проверку.</p>
+
+<div class="task"><h3>1. Определитель 4×4 <span class="pts">0–2</span></h3>
+<ol><li>Выбери строку или столбец, где есть 1 (или 0).</li><li>Прибавляя к остальным строкам кратные этой строки, получи нули в её столбце.</li><li>Разложи по этому столбцу и получишь определитель 3×3. Посчитай его по правилу треугольников.</li></ol>
+<div class="f">Знак элемента (i,j) при разложении: (−1)^(i+j)
+3×3: a11a22a33 + a12a23a31 + a13a21a32 − a13a22a31 − a11a23a32 − a12a21a33</div>
+<p class="tip">Свойства: перестановка двух строк меняет знак; прибавление к строке другой строки, умноженной на k, не меняет определитель; умножение строки на k умножает определитель на k.</p>
+<p><span class="lbl">Пример (вар. 1)</span><br>|1 1 3 4; −1 2 −2 1; 1 0 −3 5; 2 1 −1 1| = <b>144</b></p>
+<details><summary>Тренировка (вар. 2): |1 −1 3 2; −3 2 −2 1; 1 4 −3 0; 2 1 −2 1|</summary><div class="ans">Ответ: −93</div></details>
+</div>
+
+<div class="task"><h3>2. Матричное уравнение <span class="pts">0–3</span></h3>
+<div class="f">AX = B  →  X = A⁻¹·B       XA = B  →  X = B·A⁻¹
+Для матрицы 2×2 (a b; c d):  A⁻¹ = 1/(ad − bc) · (d −b; −c a)</div>
+<p class="tip">Порядок множителей важен! Проверка обязательна (без неё −1 балл): перемножь A·X и сравни с B.</p>
+<p><span class="lbl">Пример (вар. 1)</span><br>A=(1 2; −1 3), B=(−1 3 0; −4 2 5). det A = 5, A⁻¹ = ⅕(3 −2; 1 1).<br>X = A⁻¹B = <b>(1 1 −2; −1 1 1)</b></p>
+<details><summary>Тренировка (вар. 2): XA = B, A=(1 −3; 2 2), B=(2 −1; 5 0; −4 2)</summary><div class="ans">det A = 8, A⁻¹ = ⅛(2 3; −2 1)
+X = B·A⁻¹ = (3/4 5/8; 5/4 15/8; −3/2 −5/4)</div></details>
+</div>
+
+<div class="task"><h3>3. Крамер <span class="pts">0–3</span></h3>
+<div class="f">Δ = det A;  Δᵢ = определитель, в котором i-й столбец заменён на столбец свободных членов
+xᵢ = Δᵢ / Δ   (работает, только если Δ ≠ 0)</div>
+<p><span class="lbl">Пример (вар. 1)</span><br>x₁+5x₂+x₃=2; 2x₁−x₂−4x₃=10; −x₁+3x₃=−6<br>Δ=−14, Δ₁=−42, Δ₂=0, Δ₃=14 → <b>x=(3; 0; −1)</b></p>
+<details><summary>Тренировка (вар. 2): 3x₁+2x₂+5x₃=4; x₁−3x₃=6; 2x₁+3x₂+6x₃=0</summary><div class="ans">Δ=18, Δ₁=54, Δ₂=0, Δ₃=−18 → x=(3; 0; −1)
+Подставь в любое уравнение для проверки.</div></details>
+</div>
+
+<div class="task"><h3>4. Та же система через обратную матрицу <span class="pts">0–3</span></h3>
+<div class="f">X = A⁻¹·B,  A⁻¹ = (1/Δ)·(Aᵢⱼ)ᵀ
+Aᵢⱼ = (−1)^(i+j)·Mᵢⱼ   (минор = определитель без i-й строки и j-го столбца)</div>
+<p class="tip">Не забудь транспонировать: алгебраическое дополнение к строке i ставится в столбец i.</p>
+<p><span class="lbl">Пример (вар. 1)</span><br>Присоединённая матрица (Aᵢⱼ)ᵀ = (−3 −15 −19; −2 4 6; −1 −5 −11), A⁻¹ = −1/14 · эта матрица.<br>X = A⁻¹·(2;10;−6) = <b>(3; 0; −1)</b>, как и у Крамера.</p>
+<details><summary>Тренировка (вар. 2)</summary><div class="ans">(Aᵢⱼ)ᵀ = (9 3 −6; −12 8 14; 3 −5 −2),  A⁻¹ = 1/18 · это
+X = (3; 0; −1)</div></details>
+</div>
+
+<div class="task"><h3>5. Гаусс, ФСР, частное решение <span class="pts">0–3</span></h3>
+<ol><li>Приведи расширенную матрицу к ступенчатому виду, лучше сразу к упрощённому (над ведущими единицами тоже нули).</li><li>rang A = rang (A|B) → система совместна. Базисные переменные стоят у ведущих элементов, остальные свободные.</li><li><b>Частное решение</b>: все свободные переменные = 0.</li><li><b>ФСР</b>: по очереди одна свободная = 1, остальные свободные = 0, свободные члены = 0. Получится n − r векторов.</li><li>Общее решение: X = X_частн + C₁e₁ + C₂e₂.</li></ol>
+<p><span class="lbl">Пример (вар. 1)</span></p>
+<div class="f">(1 −2 2 3 | 0; 3 −5 1 4 | 1; 2 −3 −1 1 | 1)  ~  (1 0 −8 −7 | 2; 0 1 −5 −5 | 1)
+x₁ = 2 + 8x₃ + 7x₄,  x₂ = 1 + 5x₃ + 5x₄
+X_ч = (2; 1; 0; 0),  e₁ = (8; 5; 1; 0),  e₂ = (7; 5; 0; 1)
+X = X_ч + C₁e₁ + C₂e₂</div>
+<details><summary>Тренировка (вар. 2): x₁−3x₂+x₃+2x₄=4; 2x₁−5x₂+4x₃+3x₄=7; x₁−2x₂+3x₃+x₄=3</summary><div class="ans">~ (1 0 7 −1 | 1; 0 1 2 −1 | −1)
+x₁ = 1 − 7x₃ + x₄,  x₂ = −1 − 2x₃ + x₄
+X_ч = (1; −1; 0; 0),  e₁ = (−7; −2; 1; 0),  e₂ = (1; 1; 0; 1)</div></details>
+</div>
+
+<div class="task"><h3>6. Теория <span class="pts">0–1</span></h3>
+<ul>
+<li>Обратная матрица существует ⇔ матрица невырожденная (det ≠ 0) ⇔ её ранг равен n. В вар. 1 верны пункты <b>1, 3, 4</b>.</li>
+<li>Перестановка двух строк меняет знак определителя. Прибавление к строке другой строки, умноженной на k, его не меняет. Умножение строки на k увеличивает определитель в k раз. В вар. 2: <b>1-В, 2-А, 3-Б</b>.</li>
+<li>Как считать определитель через свойства: получи нули в строке или столбце элементарными преобразованиями, потом разложи по этой строке или столбцу.</li>
+</ul></div>
+</section>
+
+<!-- ================= LINAL KR2 ================= -->
+<section id="l2" hidden>
+<h2>Линал, КР2: аналитическая геометрия</h2>
+<p class="meta">Максимум 20 баллов. Для тренировки взят твой вариант 14: он ровно повторяет структуру образца.</p>
+
+<div class="task"><h3>1. Векторы: угол, площадь, тетраэдр <span class="pts">3</span></h3>
+<div class="f">cos A = (AB·AC) / (|AB|·|AC|)          внешний угол = 180° − A
+S▵ = ½·|AB × AC|                          высота ▵ из A: h = 2S / |BC|
+V = ⅙·|(AB, AC, AD)|  (смешанное произведение = det из трёх векторов)
+высота тетраэдра из D: DH = 3V / S▵ = |(AB,AC,AD)| / |AB × AC|</div>
+<div class="f">a × b = | i  j  k |
+        | a₁ a₂ a₃|
+        | b₁ b₂ b₃|  = (a₂b₃−a₃b₂;  a₃b₁−a₁b₃;  a₁b₂−a₂b₁)</div>
+<p><span class="lbl">Образец</span> A(2;−1;1), B(−2;2;5), C(3;2;1), D(1;2;−1): AB=(−4;3;4), AC=(1;3;0), AD=(−1;3;−2).<br>cos A = 5/(√41·√10) ≈ 0,247 → A ≈ 75,7°. AB×AC = (−12;4;−15), S = √385/2 ≈ 9,81. Смешанное = 54, V = <b>9</b>, DH = 54/√385 ≈ 2,75.</p>
+<details><summary>Тренировка (вар. 14): A(0;−4;1), B(−3;2;−1), C(5;−7;9), D(4;7;0)</summary><div class="ans">AB=(−3;6;−2), AC=(5;−3;8), AD=(4;11;−1)
+a) AB·AC = −15−18−16 = −49; |AB|=7, |AC|=7√2
+   cos A = −49/(49√2) = −√2/2 → A = 135°, внешний = 45°
+b) AB×AC = (42;14;−21), |…| = 49 → S = 24,5
+c) (AB,AC,AD) = 343 → DH = 343/49 = 7</div></details>
+</div>
+
+<div class="task"><h3>2. Прямая на плоскости <span class="pts">2</span></h3>
+<div class="f">через точку M₀ с нормалью n=(A;B):       A(x−x₀) + B(y−y₀) = 0
+через M₀ с направлением s=(m;n):        (x−x₀)/m = (y−y₀)/n
+высота из C ⟂ AB  →  n = AB
+медиана из B: идёт в середину AC: ((x_A+x_C)/2; (y_A+y_C)/2)
+средняя линия ∥ AC: через середины AB и BC, направление = AC</div>
+<p><span class="lbl">Образец</span> A(−1;4), B(9;6), C(−5;4). Высота из C: n = AB = (10;2), 10(x+5)+2(y−4)=0 → <b>5x+y+21=0</b>. Медиана из B: середина AC = (−3;4), направление (−12;−2) ∥ (6;1) → <b>(x−9)/6 = (y−6)/1</b>.</p>
+<details><summary>Тренировка (вар. 14): A(−6;2), B(10;10), C(0;−10)</summary><div class="ans">a) средняя линия ∥ AC: середины AB=(2;6), BC=(5;0); AC=(6;−12) ∥ (1;−2)
+   (x−2)/1 = (y−6)/(−2)     [общее: 2x + y − 10 = 0]
+b) высота из A ⟂ BC: BC=(−10;−20) ∥ (1;2) = n
+   (x+6) + 2(y−2) = 0  →  x + 2y + 2 = 0</div></details>
+</div>
+
+<div class="task"><h3>3. Уравнение плоскости <span class="pts">1</span></h3>
+<div class="f">A(x−x₀)+B(y−y₀)+C(z−z₀)=0,   n=(A;B;C)
+⟂ прямой        → n = направляющий прямой
+∥ плоскости     → n тот же
+через 3 точки   → n = M₁M₂ × M₁M₃
+∥ двум векторам → n = a × b
+⟂ двум плоскостям → n = n₁ × n₂</div>
+<p><span class="lbl">Образец</span> M(3;2;1) ⟂ прямой с s=(1;2;−4): <b>x+2y−4z−3=0</b>.</p>
+<details><summary>Тренировка (вар. 14): через A(1;3;2) ⟂ x+2y+z−4=0 и 2x+y+3z+5=0</summary><div class="ans">n = (1;2;1)×(2;1;3) = (5;−1;−3)
+5(x−1) − (y−3) − 3(z−2) = 0  →  5x − y − 3z + 4 = 0
+Проверка A: 5 − 3 − 6 + 4 = 0 ✓</div></details>
+</div>
+
+<div class="task"><h3>4. Прямая в пространстве <span class="pts">1</span></h3>
+<div class="f">(x−x₀)/m = (y−y₀)/n = (z−z₀)/p
+через 2 точки → s = AB;  ⟂ плоскости → s = n;  ∥ прямой → s тот же
+из параметрических x=x₀+mt…: s = коэффициенты при t</div>
+<p><span class="lbl">Образец</span> через A(1;−2;1), B(−2;3;5): <b>(x−1)/(−3) = (y+2)/5 = (z−1)/4</b>.</p>
+<details><summary>Тренировка (вар. 14): через A(−3;8;−9) ∥ x=4−5t, y=2t, z=−7+10t</summary><div class="ans">s = (−5;2;10)
+(x+3)/(−5) = (y−8)/2 = (z+9)/10</div></details>
+</div>
+
+<div class="task"><h3>5. Прямая и плоскость, две плоскости <span class="pts">3</span></h3>
+<ol><li>Посчитай n·s. Если ≠ 0, они <b>пересекаются</b>: подставь x(t), y(t), z(t) в плоскость, найди t, затем точку.<br>Угол: sin φ = |n·s| / (|n|·|s|).</li><li>Если n·s = 0, подставь точку прямой в плоскость: получилось 0 → прямая лежит в плоскости, иначе ∥. Расстояние: d = |Ax₀+By₀+Cz₀+D| / |n|.</li><li>Две плоскости: n₁ ∥ n₂ → параллельны (d по той же формуле от точки одной плоскости до другой), иначе cos φ = |n₁·n₂| / (|n₁||n₂|).</li></ol>
+<p><span class="lbl">Образец</span> 3x−y+2z−10=0 и x=2t+3, y=4t−2, z=−t−5: n·s = 6−4−2 = 0, точка (3;−2;−5) даёт −14 ≠ 0 → ∥, d = 9/√14 ≈ 2,41.</p>
+<details><summary>Тренировка (вар. 14): 2x+2y−4z−9=0 и (x+2)/1=(y+1)/0=(z−4)/1</summary><div class="ans">n=(2;2;−4), s=(1;0;1): n·s = 2 − 4 = −2 ≠ 0 → пересекаются
+x=−2+t, y=−1, z=4+t → 2(−2+t) − 2 − 4(4+t) − 9 = 0 → −2t − 31 = 0 → t = −15,5
+Точка (−17,5; −1; −11,5)
+sin φ = 2/(√24·√2) = √3/6 → φ = arcsin(√3/6) ≈ 16,8°</div></details>
+</div>
+
+<div class="task"><h3>6. Скалярное и векторное через разложение <span class="pts">3</span></h3>
+<div class="f">p·q = |p||q|cos φ,   p·p = |p|²
+|a|² = a·a  (раскрой скобки как многочлен)
+пр_b a = (a·b) / |b|
+p×p = 0,  q×p = −p×q  →  (αp+βq)×(γp+δq) = (αδ − βγ)·(p×q)
+S = |αδ − βγ|·|p||q|sin φ</div>
+<p><span class="lbl">Образец</span> a=2m+n, b=m−4n, |m|=5, |n|=2, φ=2π/3: m·n = −5, a·b = 69, |b| = √129, пр_b a = 69/√129 ≈ 6,08. S = |−8−1|·5·2·(√3/2) = <b>45√3</b>.</p>
+<details><summary>Тренировка (вар. 14): m=3p−q, n=p+5q, |p|=5, |q|=3, φ=π/3</summary><div class="ans">p·q = 5·3·½ = 7,5
+m·n = 3·25 + 15·7,5 − 7,5 − 5·9 = 75 + 105 − 45 = 135
+|n|² = 25 + 10·7,5 + 25·9 = 325 → |n| = 5√13
+пр_n m = 135/(5√13) = 27/√13 ≈ 7,49
+S = |3·5 − (−1)·1|·5·3·(√3/2) = 16·15√3/2 = 120√3 ≈ 207,8</div></details>
+</div>
+
+<div class="task"><h3>7. Две прямые в пространстве <span class="pts">4</span></h3>
+<ol><li>Если прямая задана двумя плоскостями: s = n₁×n₂, точку найди, задав z=0 (или x=0) и решив систему.</li><li>s₁ ∥ s₂? Если да, прямые <b>параллельны</b> или совпадают. Тогда d = |M₁M₂ × s| / |s|, плоскость через обе прямые: n = M₁M₂ × s.</li><li>Если не ∥, считай смешанное (M₁M₂, s₁, s₂). Равно 0 → <b>пересекаются</b>: приравняй параметры, найди точку; угол cos φ = |s₁·s₂|/(|s₁||s₂|); плоскость n = s₁×s₂.</li><li>Смешанное ≠ 0 → <b>скрещиваются</b>: d = |(M₁M₂,s₁,s₂)| / |s₁×s₂|.</li></ol>
+<details><summary>Тренировка (вар. 14): l₁: 2x+2y+z−10=0, 2x−z−6=0;  l₂: (x−5)/1=(y−6)/(−2)=(z−4)/2</summary><div class="ans">s₁ = (2;2;1)×(2;0;−1) = (−2;4;−4) ∥ (1;−2;2) = s₂ → параллельны, угол 0°
+Точка l₁: x=3 → z=0, y=2 → M₁(3;2;0);  M₂(5;6;4) не на l₁ (2·5+12+4−10 ≠ 0) → не совпадают
+M₁M₂ = (2;4;4), M₁M₂ × s = (16;0;−8), |…| = 8√5
+d = 8√5 / 3 ≈ 5,96
+Плоскость: n ∥ (2;0;−1): 2(x−3) − z = 0 → 2x − z − 6 = 0</div></details>
+</div>
+
+<div class="task"><h3>8. Практическая задача <span class="pts">3</span></h3>
+<div class="f">расстояние от M до прямой (M₀, s):   d = |M₀M × s| / |s|
+симметрия относительно плоскости: прямая M + t·n → подставь в плоскость → t₀
+   проекция P = M + t₀n,  симметричная M' = M + 2t₀n
+симметрия относительно прямой: плоскость через M с n = s → пересечь с прямой → P,  M' = 2P − M</div>
+<p><span class="lbl">Образец</span> M(1;0;6), плоскость x−2y+3z−5=0: t₀ = −1, P(0;2;3), <b>M'(−1;4;0)</b>. Расстояние M(2;−2;3) до (x−1)/2=(y−3)/(−1)=(z+4)/1: √381/3 ≈ 6,51.</p>
+<details><summary>Тренировка (вар. 14): M(−2;6;−1) до (x+3)/4=(y+1)/3=(z+1)/0</summary><div class="ans">M₀(−3;−1;−1), s=(4;3;0), M₀M=(1;7;0)
+M₀M × s = (0;0;−25), |…| = 25, |s| = 5
+d = 5</div></details>
+</div>
+</section>
+
+<!-- ================= MATAN KR2 ================= -->
+<section id="m2" hidden>
+<h2>Матан, КР2: производные и Лопиталь</h2>
+<p class="meta">Задачи 1–4 и 6 по 1 баллу, задачи 5 и 7–10 по 2 балла, всего 15. Переписать нельзя.</p>
+
+<div class="task"><h3>Таблица и правила, выучить наизусть</h3>
+<div class="f">(xⁿ)' = n·xⁿ⁻¹      (√x)' = 1/(2√x)      (aˣ)' = aˣ ln a     (eˣ)' = eˣ
+(ln x)' = 1/x        (logₐx)' = 1/(x ln a)
+(sin x)' = cos x     (cos x)' = −sin x
+(tg x)' = 1/cos²x    (ctg x)' = −1/sin²x
+(arcsin x)' = 1/√(1−x²)    (arccos x)' = −1/√(1−x²)
+(arctg x)' = 1/(1+x²)      (arcctg x)' = −1/(1+x²)
+(uv)' = u'v + uv'     (u/v)' = (u'v − uv')/v²     (f(g(x)))' = f'(g)·g'</div>
+</div>
+
+<div class="task"><h3>1–4. Производная и её значение в точке <span class="pts">1 каждая</span></h3>
+<p>Разбей функцию на сумму, произведение и сложную функцию. Сначала упрости выражение, потом подставляй точку, иначе легко ошибиться в арифметике.</p>
+<p class="tip">log по основанию с x (задача 4 образца): сначала перейди к ln, logₓ₊₂(3−x) = ln(3−x)/ln(x+2), потом бери производную частного.</p>
+<p><span class="lbl">Образец</span> y = x·arctg2x − ¼ln(1+4x²) → y' = arctg2x (остальные члены сократились), y'(½) = π/4.</p>
+<details><summary>Тренировка: y = x²·arctg x, y'(1)</summary><div class="ans">y' = 2x·arctg x + x²/(1+x²)
+y'(1) = 2·π/4 + ½ = π/2 + ½</div></details>
+<details><summary>Тренировка: y = ln(x + √(1+x²)), y'(0)</summary><div class="ans">y' = 1/(x+√(1+x²)) · (1 + x/√(1+x²)) = 1/√(1+x²)
+y'(0) = 1</div></details>
+<details><summary>Тренировка: y = cos³(2x), y'(π/8)</summary><div class="ans">y' = 3cos²(2x)·(−sin 2x)·2 = −6 cos²(2x) sin(2x)
+y'(π/8) = −6·½·(√2/2) = −3√2/2</div></details>
+</div>
+
+<div class="task"><h3>5. Степенно-показательная u(x)^v(x) <span class="pts">0–2</span></h3>
+<div class="f">ln y = v·ln u   →   y'/y = v'·ln u + v·u'/u
+y' = u^v · (v' ln u + v·u'/u)</div>
+<p><span class="lbl">Образец</span> y = (ln x)^sin x, точка e: ln(ln e) = 0, поэтому остаётся y' = 1·(sin e)/e.</p>
+<details><summary>Тренировка: y = xˣ, y'(1)</summary><div class="ans">ln y = x ln x → y' = xˣ(ln x + 1) → y'(1) = 1</div></details>
+<details><summary>Тренировка: y = (sin x)ˣ, y'(π/2)</summary><div class="ans">y' = (sin x)ˣ (ln sin x + x·cos x/sin x)
+в π/2: sin = 1, ln 1 = 0, cos = 0 → y' = 0</div></details>
+</div>
+
+<div class="task"><h3>6. Параметрическая функция <span class="pts">1</span></h3>
+<div class="f">x = x(t), y = y(t):    y'ₓ = y'ₜ / x'ₜ
+y''ₓₓ = (y'ₓ)'ₜ / x'ₜ</div>
+<details><summary>Тренировка: x = t³+1, y = t²+t, найти y'ₓ и y''ₓₓ при t = 1</summary><div class="ans">y'ₓ = (2t+1)/(3t²) → при t=1: 1
+(y'ₓ)'ₜ = (2·3t² − (2t+1)·6t)/(9t⁴) = −(6t²+6t)/(9t⁴) → при t=1: −12/9
+y'' = (−12/9)/3 = −4/9</div></details>
+</div>
+
+<div class="task"><h3>7. Неявная функция <span class="pts">0–2</span></h3>
+<p>Продифференцируй обе части по x, помня, что y = y(x): (y²)' = 2y·y', (eʸ)' = eʸ·y'. Затем вырази y'.</p>
+<div class="f">или через формулу: F(x,y)=0 → y' = −F'ₓ / F'ᵧ</div>
+<p><span class="lbl">Образец</span> eˣ − eʸ + 3x − 2y = 0, M(0;0): eˣ − eʸy' + 3 − 2y' = 0 → y' = (eˣ+3)/(eʸ+2) → y'(M) = 4/3.</p>
+<details><summary>Тренировка: x² + xy + y² = 3, точка (1;1)</summary><div class="ans">2x + y + xy' + 2yy' = 0 → y' = −(2x+y)/(x+2y) = −3/3 = −1</div></details>
+</div>
+
+<div class="task"><h3>8. Касательная и нормаль <span class="pts">0–2</span></h3>
+<div class="f">k = y'(x₀)
+касательная:  y − y₀ = k(x − x₀)
+нормаль:      y − y₀ = −(1/k)(x − x₀)     (если k = 0, нормаль x = x₀)</div>
+<p class="tip">Для кривой вида x²/a + y²/b = 1 находи y' неявно, как в задаче 7.</p>
+<details><summary>Тренировка: x²/8 + y²/2 = 1, точка (2;1)</summary><div class="ans">x/4 + y·y' = 0 → y' = −x/(4y) = −1/2
+касательная: y − 1 = −½(x − 2) → x + 2y − 4 = 0
+нормаль:     y − 1 = 2(x − 2)  → 2x − y − 3 = 0</div></details>
+</div>
+
+<div class="task"><h3>9–10. Пределы по Лопиталю <span class="pts">0–2 каждая</span></h3>
+<div class="f">0/0 или ∞/∞:   lim f/g = lim f'/g'   (можно повторять)
+0·∞:   f·g = f / (1/g)  → сводится к 0/0 или ∞/∞
+1^∞, 0⁰, ∞⁰:   y = f^g → ln y = g·ln f → найди предел L → ответ e^L</div>
+<p class="tip">Каждый раз проверяй, что неопределённость всё ещё есть, прежде чем снова дифференцировать.</p>
+<details><summary>Тренировка: lim x→0+ x·ln x</summary><div class="ans">= lim ln x / (1/x) = lim (1/x)/(−1/x²) = lim (−x) = 0</div></details>
+<details><summary>Тренировка: lim x→0 (eˣ − 1 − x)/x²</summary><div class="ans">0/0 → (eˣ − 1)/(2x) → 0/0 → eˣ/2 → 1/2</div></details>
+<details><summary>Тренировка: lim x→0 (cos x)^(1/x²)</summary><div class="ans">1^∞: L = lim ln cos x / x² = lim (−tg x)/(2x) = −1/2
+Ответ: e^(−1/2) = 1/√e</div></details>
+<details><summary>Тренировка: lim x→0 (1 + sin 2x)^(1/x)</summary><div class="ans">L = lim ln(1+sin2x)/x = lim (2cos2x/(1+sin2x))/1 = 2
+Ответ: e²</div></details>
+</div>
+</section>
+</div>
+
+<script>
+const tabs=document.querySelectorAll('nav button');
+function show(id){tabs.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',on);document.getElementById(b.dataset.p).hidden=!on});try{localStorage.setItem('tab',id)}catch(e){}}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+try{const s=localStorage.getItem('tab');if(s&&document.getElementById(s))show(s)}catch(e){}
+</script>
+</body></html>
